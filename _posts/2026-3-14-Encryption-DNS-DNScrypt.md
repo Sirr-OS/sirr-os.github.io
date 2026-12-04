@@ -1,5 +1,7 @@
 ---
 layout: post
+app: DNSCrypt
+icon: dns
 title: DNSCrypt and DNS Privacy
 subtitle: How SirrOS protects your DNS queries with dnscrypt-proxy and AdGuard
 header-img: img/in-post/2026-3-14/header-dnscrypt.jpg

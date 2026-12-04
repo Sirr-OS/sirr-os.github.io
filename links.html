@@ -1,11 +1,10 @@
 ---
-layout: links
+layout: page
 title: Links
-description: Privacy is the fountainhead of all other rights. — Edward Snowden
-header-img: "img/links.jpg"
-header-mask: rgba(97, 80, 73, 0.4)
-comment: false
-
+app: Links
+icon: links
+permalink: /links/
+description: "Privacy is the fountainhead of all other rights. — Edward Snowden"
 links:
   - type: Me
     items:
@@ -13,4 +12,27 @@ links:
         url: https://commander-z3r0.github.io
         img: /img/avatar.png
         desc: My blog
+  - type: Upstream
+    items:
+      - sitename: Mobian
+        url: https://mobian-project.org
+        desc: Debian for mobile devices
+      - sitename: Phosh
+        url: https://phosh.mobi
+        desc: A graphical shell for mobile Linux
+      - sitename: PINE64
+        url: https://pine64.org
+        desc: Makers of the PinePhone Pro
 ---
+{%- for g in page.links %}
+<h2 class="list-title">{{ g.type }}</h2>
+<div class="list">
+  {%- for l in g.items %}
+  <a class="row" href="{{ l.url }}" target="_blank" rel="noopener noreferrer">
+    {%- if l.img %}<img class="round" src="{{ l.img | relative_url }}" alt="" width="40" height="40">{% else %}<img src="{{ '/assets/icons/links.svg' | relative_url }}" alt="" width="40" height="40">{% endif %}
+    <span><strong>{{ l.sitename }}</strong><small>{{ l.desc }}</small></span>
+    <svg class="ico row__end"><use href="#i-ext"/></svg>
+  </a>
+  {%- endfor %}
+</div>
+{%- endfor %}

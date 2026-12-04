@@ -1,0 +1,25 @@
+<div class="drawer" data-drawer>
+  <label class="search">
+    <svg class="ico"><use href="#i-search"/></svg>
+    <input type="search" placeholder="Search apps…" autocomplete="off" spellcheck="false" data-search aria-label="Search apps and articles">
+  </label>
+
+  <nav class="dock" aria-label="Favorites">
+    {%- for a in site.data.apps %}{% if a.favorite %}
+    {% include app-icon.html name=a.name icon=a.icon url=a.url keywords=a.keywords title=a.name %}
+    {%- endif %}{% endfor %}
+  </nav>
+
+  <div class="drawer__sep" role="separator"></div>
+
+  <div class="grid" aria-label="Apps">
+    {%- for p in site.posts %}
+    {%- capture kw %}{{ p.title }} {{ p.subtitle }} {{ p.tags | join: ' ' }} article{% endcapture %}
+    {% include app-icon.html name=p.app icon=p.icon url=p.url keywords=kw title=p.title %}
+    {%- endfor %}
+    {%- for a in site.data.apps %}{% unless a.favorite %}
+    {% include app-icon.html name=a.name icon=a.icon url=a.url keywords=a.keywords title=a.name %}
+    {%- endunless %}{% endfor %}
+  </div>
+  <p class="drawer__empty" hidden>No apps match. Press <kbd>Enter</kbd> to search inside articles.</p>
+</div>

@@ -1,0 +1,45 @@
+---
+layout: app
+title: Settings
+app: Settings
+icon: settings
+permalink: /settings/
+---
+<div class="prefs">
+  <h2 class="group-title">Appearance</h2>
+  <div class="list">
+    <div class="row row--action"><span><strong>Dark style</strong><small>Use the dark colour scheme</small></span>
+      <button class="switch" type="button" role="switch" data-toggle="theme" data-on="dark" data-off="light" aria-label="Dark style"></button></div>
+    <div class="row row--action"><span><strong>Glitch effects</strong><small>Occasional glitch on titles</small></span>
+      <button class="switch" type="button" role="switch" data-toggle="glitch" aria-label="Glitch effects"></button></div>
+    <div class="row row--action"><span><strong>Scanlines</strong><small>Subtle CRT lines over the screen</small></span>
+      <button class="switch" type="button" role="switch" data-toggle="crt" aria-label="Scanlines"></button></div>
+    <div class="row row--action"><span><strong>Animations</strong><small>Turn off to reduce motion</small></span>
+      <button class="switch" type="button" role="switch" data-toggle="motion" aria-label="Animations"></button></div>
+  </div>
+
+  <h2 class="group-title">Display</h2>
+  <div class="list">
+    <div class="row row--action"><span><strong>Brightness</strong></span>
+      <input class="row__range" type="range" min="0.6" max="1.2" step="0.05" value="1" data-pref="bright" aria-label="Brightness"></div>
+    <div class="row row--action"><span><strong>Text size</strong><small>Size of the text in apps</small></span>
+      <span class="spin"><button type="button" data-step="font" data-delta="-0.05" aria-label="Smaller">−</button><output data-out="font">100%</output><button type="button" data-step="font" data-delta="0.05" aria-label="Bigger">+</button></span></div>
+  </div>
+
+  <h2 class="group-title">Lock screen</h2>
+  <div class="list">
+    <div class="row row--action"><span><strong>Show lock screen</strong><small>Show it when the home page is opened</small></span>
+      <button class="switch" type="button" role="switch" data-toggle="lock" aria-label="Show lock screen"></button></div>
+    <a class="row row--action" href="{{ '/' | relative_url }}" data-lock><span><strong>Lock now</strong></span><svg class="ico row__end"><use href="#i-lock"/></svg></a>
+  </div>
+
+  <h2 class="group-title">About</h2>
+  <div class="list">
+    <div class="row row--action"><span><strong>Device</strong></span><span class="row__val">{{ site.sirr.device }}</span></div>
+    <div class="row row--action"><span><strong>Operating system</strong></span><span class="row__val">{{ site.title }}</span></div>
+    <div class="row row--action"><span><strong>Based on</strong></span><span class="row__val">{{ site.sirr.base }}</span></div>
+    <div class="row row--action"><span><strong>Shell</strong></span><span class="row__val">{{ site.sirr.shell }}</span></div>
+    <div class="row row--action"><span><strong>Articles</strong></span><span class="row__val">{{ site.posts.size }}</span></div>
+    <a class="row row--action" href="{{ site.sirr.github_org }}" target="_blank" rel="noopener noreferrer"><span><strong>Source code</strong></span><svg class="ico row__end"><use href="#i-ext"/></svg></a>
+  </div>
+</div>

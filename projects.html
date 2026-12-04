@@ -1,7 +1,24 @@
 ---
-layout: projects
+layout: page
 title: Projects
-header-img: "img/projects.jpg"
-header-mask: rgba(116, 138, 122, 0.4)
-description: Rolls of a salted fish.
+app: Projects
+icon: projects
+permalink: /projects/
+description: The pieces that make up SirrOS.
 ---
+<div class="list">
+{%- for pr in site.data.projects %}
+  {%- assign target = site.posts | where_exp: "p", "p.slug == pr.post" | first -%}
+  <a class="row" href="{% if target %}{{ target.url | relative_url }}{% else %}{{ pr.url | default: '#' }}{% endif %}">
+    <img src="{{ '/assets/icons/' | append: pr.icon | append: '.svg' | relative_url }}" alt="" width="44" height="44">
+    <span><strong>{{ pr.name }} <i class="status status--{{ pr.status }}">{{ pr.status }}</i></strong><small>{{ pr.desc }}</small></span>
+  </a>
+{%- endfor %}
+</div>
+
+<h2 class="list-title">Included tools</h2>
+<div class="list list--dense">
+{%- for t in site.data.tools %}
+  <div class="row row--plain"><code>{{ t.name }}</code><span class="muted">{{ t.purpose }}</span></div>
+{%- endfor %}
+</div>

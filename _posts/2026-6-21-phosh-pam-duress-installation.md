@@ -1,5 +1,7 @@
 ---
 layout: post
+app: Duress
+icon: duress
 title: Duress Password Installation Guide
 subtitle: Setting up emergency authentication protocols on Sirr OS
 header-img: img/in-post/2026-6-21/header-duress.jpg

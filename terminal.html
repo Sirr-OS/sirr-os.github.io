@@ -1,0 +1,18 @@
+---
+layout: app
+title: Terminal
+app: Terminal
+icon: terminal
+permalink: /terminal/
+---
+<div class="term" data-term data-index="{{ '/search.json' | relative_url }}" data-base="{{ '/' | relative_url }}">
+  <div class="term__out" data-term-out aria-live="polite">
+<pre>SirrOS terminal · type <b>help</b> to list commands
+Try: <b>ls</b>, <b>search luks</b>, <b>open about</b>, <b>neofetch</b></pre>
+  </div>
+  <form class="term__line" data-term-form autocomplete="off">
+    <label for="term-in"><span class="ok">z3r0@sirros</span>:<span class="accent">~</span>$</label>
+    <input id="term-in" type="text" spellcheck="false" autocapitalize="off" data-term-in>
+  </form>
+  <noscript><p>The terminal needs JavaScript. Browse the <a href="{{ '/articles/' | relative_url }}">Articles</a> instead.</p></noscript>
+</div>

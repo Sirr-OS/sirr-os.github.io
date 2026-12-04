@@ -1,5 +1,7 @@
 ---
 layout: post
+app: SirrAT
+icon: antenna
 title: SirrAT and Mobile Identity
 subtitle: Using SirrAT for Modem Control and Understanding IMEI, IMSI, and BTS Risks
 header-img: img/in-post/2026-1-30/header-sirrat.jpg

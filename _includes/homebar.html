@@ -1,0 +1,7 @@
+<nav class="homebar" aria-label="System">
+  {%- if page.layout == 'home' %}
+  <button class="homebar__btn" type="button" data-focus-search aria-label="Search apps"><span class="homebar__pill"></span></button>
+  {%- else %}
+  <a class="homebar__btn" href="{{ '/' | relative_url }}" data-overview-toggle aria-label="Show open apps and app drawer"><span class="homebar__pill"></span></a>
+  {%- endif %}
+</nav>

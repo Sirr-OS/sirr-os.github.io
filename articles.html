@@ -1,0 +1,32 @@
+---
+layout: page
+title: Articles
+app: Articles
+icon: articles
+permalink: /articles/
+description: Notes, guides and deep-dives about SirrOS, privacy and the PinePhone Pro.
+---
+{%- assign all_tags = site.tags | sort -%}
+<div class="chips" role="toolbar" aria-label="Filter by tag" data-tag-filter hidden>
+  <button type="button" class="chip is-on" data-tag="">All <sup>{{ site.posts.size }}</sup></button>
+  {%- for t in all_tags %}
+  <button type="button" class="chip" data-tag="{{ t[0] | slugify }}">{{ t[0] }} <sup>{{ t[1].size }}</sup></button>
+  {%- endfor %}
+</div>
+
+{%- assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" -%}
+{%- for y in by_year %}
+<h2 class="list-title">{{ y.name }}</h2>
+<div class="list">
+  {%- for p in y.items %}
+  <a class="row row--post" href="{{ p.url | relative_url }}" data-tags="{% for t in p.tags %}{{ t | slugify }} {% endfor %}">
+    <img src="{{ '/assets/icons/' | append: p.icon | append: '.svg' | relative_url }}" alt="" width="44" height="44" loading="lazy">
+    <span>
+      <strong>{{ p.title }}</strong>
+      {%- if p.subtitle %}<small>{{ p.subtitle }}</small>{% endif %}
+      <em class="mono">{{ p.date | date: '%d %b %Y' }}{% for t in p.tags limit: 3 %} · #{{ t }}{% endfor %}</em>
+    </span>
+  </a>
+  {%- endfor %}
+</div>
+{%- endfor %}

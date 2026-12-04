@@ -1,0 +1,23 @@
+{%- assign latest = site.posts.first -%}
+<section class="lock" id="lock" aria-label="Lock screen" data-lockscreen>
+  <span></span>
+  <div class="lock__center">
+    <div class="lock__clock" data-clock aria-live="off">--:--</div>
+    <div class="lock__date" data-date></div>
+    <div class="lock__icons">
+      <svg class="ico"><use href="#i-wifi"/></svg>
+      <svg class="ico"><use href="#i-bt"/></svg>
+      <svg class="ico"><use href="#i-battery"/></svg>
+    </div>
+    {%- if latest %}
+    <a class="lock__notif" href="{{ latest.url | relative_url }}">
+      <img src="{{ '/assets/icons/' | append: latest.icon | append: '.svg' | relative_url }}" alt="" width="28" height="28">
+      <span><small>New article</small>{{ latest.title }}</span>
+    </a>
+    {%- endif %}
+  </div>
+  <button class="lock__hint" type="button" data-unlock>
+    <svg class="ico"><use href="#i-up"/></svg>
+    <span>Swipe up to unlock</span>
+  </button>
+</section>

@@ -1,0 +1,15 @@
+---
+layout: null
+permalink: /manifest.webmanifest
+---
+{
+  "name": {{ site.title | jsonify }},
+  "short_name": {{ site.title | jsonify }},
+  "description": {{ site.description | jsonify }},
+  "icons": [{ "src": {{ '/img/favicon.svg' | relative_url | jsonify }}, "sizes": "any", "type": "image/svg+xml" }],
+  "background_color": "#0b0a10",
+  "theme_color": "#0b0a10",
+  "start_url": {{ '/' | relative_url | jsonify }},
+  "display": "standalone",
+  "orientation": "portrait"
+}

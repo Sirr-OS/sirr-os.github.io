@@ -1,71 +1,48 @@
 ---
-layout: default
+layout: app
 ---
-
-<!-- Image to hack wechat -->
-<!-- <img src="{{ site.baseurl }}/{{ page.header-img }}" width="0" height="0"> -->
-
-<!-- Post Header -->
-{% include intro-header.html type='post' %}
-
-<!-- Post Content -->
-<article>
-  <div class="container">
-    <div class="row">
-      <!-- Post Container -->
-      <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1 post-container">
-        <!-- Multi-Lingual -->
-        {% if page.multilingual %}
-          {% include multilingual/selector.html %}
-        {% endif %}
-
-        {{ content }}
-
-        <hr style="visibility: hidden;">
-        <ul class="pager">
-          {% if page.previous.url %}
-          <li class="previous">
-            <a
-              href="{{ page.previous.url | prepend: site.baseurl | replace: '//', '/' }}"
-              data-toggle="tooltip"
-              data-placement="top"
-              title="{{page.previous.title}}"
-            >
-              Previous<br>
-              <span>{{page.previous.title}}</span>
-            </a>
-          </li>
-          {% endif %}
-
-          {% if page.next.url %}
-          <li class="next">
-            <a
-              href="{{ page.next.url | prepend: site.baseurl | replace: '//', '/' }}"
-              data-toggle="tooltip"
-              data-placement="top"
-              title="{{page.next.title}}"
-            >
-              Next<br>
-              <span>{{page.next.title}}</span>
-            </a>
-          </li>
-          {% endif %}
-        </ul>
-        <hr style="visibility: hidden;">
-
-        {% include poem.html %}
-
-        {% if site.comment.provider %}
-          {% include comments.html %}
-        {% endif %}
-      </div>
-
-      <!-- Side Catalog Container -->
-      {% if page.catalog %}
-        {% include catalog.html %}
-      {% endif %}
+{%- assign words = content | number_of_words -%}
+{%- assign minutes = words | divided_by: 200 | plus: 1 -%}
+<article class="post" itemscope itemtype="https://schema.org/BlogPosting">
+  <header class="post__hero{% if page.header-img %} post__hero--img{% endif %}"
+    {% if page.header-img %}style="--hero: url('{{ page.header-img | relative_url }}')"{% endif %}>
+    <div class="post__meta mono">
+      <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: '%Y-%m-%d' }}</time>
+      <span>· {{ minutes }} min read</span>
     </div>
-  </div>
-</article>
+    <h1 class="post__title" itemprop="headline">{{ page.title }}</h1>
+    {%- if page.subtitle %}<p class="post__sub">{{ page.subtitle }}</p>{% endif %}
+    {%- if page.tags.size > 0 %}
+    <ul class="tags">
+      {%- for t in page.tags %}<li><a class="tag" href="{{ '/archive/' | relative_url }}#{{ t | slugify }}">#{{ t }}</a></li>{% endfor %}
+    </ul>
+    {%- endif %}
+  </header>
 
-{% include enhancements.html %}
+  <nav class="toc" data-toc hidden aria-label="Contents">
+    <div class="toc__head"><strong>Contents</strong><button type="button" class="hb-btn" data-toc-toggle aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button></div>
+    <ol data-toc-list></ol>
+  </nav>
+
+  <div class="prose" itemprop="articleBody" data-prose>
+    {{ content }}
+  </div>
+
+  <footer class="post__foot">
+    <div class="list">
+      {%- if page.previous %}
+      <a class="row" href="{{ page.previous.url | relative_url }}">
+        <img src="{{ '/assets/icons/' | append: page.previous.icon | append: '.svg' | relative_url }}" alt="" width="36" height="36">
+        <span><small>Previous</small>{{ page.previous.title }}</span>
+      </a>
+      {%- endif %}
+      {%- if page.next %}
+      <a class="row" href="{{ page.next.url | relative_url }}">
+        <img src="{{ '/assets/icons/' | append: page.next.icon | append: '.svg' | relative_url }}" alt="" width="36" height="36">
+        <span><small>Next</small>{{ page.next.title }}</span>
+      </a>
+      {%- endif %}
+    </div>
+    {% include comments.html %}
+  </footer>
+</article>

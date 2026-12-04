@@ -1,0 +1,47 @@
+# Apps shown in the app drawer.
+# favorite: true  → appears in the top dock row.
+# url can be internal (/about/) or external (https://...).
+- name: Articles
+  icon: articles
+  url: /articles/
+  keywords: blog posts news read
+  favorite: true
+- name: Terminal
+  icon: terminal
+  url: /terminal/
+  keywords: shell search console cli
+  favorite: true
+- name: Download
+  icon: download
+  url: /download/
+  keywords: image install flash iso get
+  favorite: true
+- name: About
+  icon: about
+  url: /about/
+  keywords: contact me author z3r0
+  favorite: true
+- name: Projects
+  icon: projects
+  url: /projects/
+  keywords: tools sirrluks sirrat
+- name: Tags
+  icon: archive
+  url: /archive/
+  keywords: archive categories
+- name: Links
+  icon: links
+  url: /links/
+  keywords: friends web
+- name: Source
+  icon: source
+  url: https://github.com/Sirr-OS
+  keywords: github git code
+- name: Feed
+  icon: feed
+  url: /feed.xml
+  keywords: rss subscribe
+- name: Settings
+  icon: settings
+  url: /settings/
+  keywords: preferences theme glitch dark light

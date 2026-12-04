@@ -1,5 +1,7 @@
 ---
 layout: post
+app: LUKS
+icon: lock
 title: Luks and SirrLuks
 subtitle: LUKS Disk Encryption, the First-Boot Re-key and the SirrLuks Tool
 header-img: img/in-post/2026-1-2/header-luks.jpg

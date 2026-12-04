@@ -1,0 +1,13 @@
+{%- assign _url = include.url -%}
+{%- assign _first = _url | slice: 0, 4 -%}
+{%- if _first == 'http' -%}{%- assign _ext = true -%}{%- else -%}{%- assign _ext = false -%}{%- endif -%}
+{%- assign _c = _url | slice: 0, 1 -%}
+{%- if _ext == false and _c != '#' -%}{%- assign _url = _url | relative_url -%}{%- endif -%}
+<a class="app{% if include.badge %} app--badge{% endif %}" href="{{ _url }}"
+   data-app data-name="{{ include.name | escape }}" data-icon="{{ include.icon }}"
+   data-k="{{ include.name | downcase | escape }} {{ include.keywords | downcase | escape }}"
+   {% if _ext %}target="_blank" rel="noopener noreferrer"{% endif %}
+   {% if include.title %}title="{{ include.title | escape }}"{% endif %}>
+  <span class="app__icon"><img src="{{ '/assets/icons/' | append: include.icon | append: '.svg' | relative_url }}" alt="" width="64" height="64" loading="lazy"></span>
+  <span class="app__name">{{ include.name }}</span>
+</a>

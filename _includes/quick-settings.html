@@ -1,0 +1,44 @@
+{%- assign latest = site.posts.first -%}
+<div class="scrim" data-qs-close hidden></div>
+<section class="qs" id="qs" aria-label="Quick settings" hidden>
+  <header class="qs__head">
+    <a class="qs__round" href="{{ '/' | relative_url }}" data-lock aria-label="Lock">
+      <svg class="ico"><use href="#i-lock"/></svg>
+    </a>
+    <div class="qs__time">
+      <strong data-clock>--:--</strong>
+      <span data-date></span>
+    </div>
+    <a class="qs__round" href="{{ '/about/' | relative_url }}" aria-label="About">
+      <svg class="ico"><use href="#i-power"/></svg>
+    </a>
+  </header>
+
+  <label class="qs__slider">
+    <svg class="ico"><use href="#i-sun"/></svg>
+    <input type="range" min="0.6" max="1.2" step="0.05" value="1" data-pref="bright" aria-label="Brightness">
+  </label>
+  <label class="qs__slider">
+    <svg class="ico"><use href="#i-text"/></svg>
+    <input type="range" min="0.9" max="1.3" step="0.05" value="1" data-pref="font" aria-label="Text size">
+  </label>
+
+  <div class="qs__tiles">
+    <button class="tile" type="button" data-toggle="theme" data-on="dark" data-off="light"><svg class="ico"><use href="#i-moon"/></svg><span>Dark mode</span></button>
+    <button class="tile" type="button" data-toggle="glitch"><svg class="ico"><use href="#i-glitch"/></svg><span>Glitch FX</span></button>
+    <button class="tile" type="button" data-toggle="crt"><svg class="ico"><use href="#i-crt"/></svg><span>Scanlines</span></button>
+    <button class="tile" type="button" data-toggle="motion"><svg class="ico"><use href="#i-motion"/></svg><span>Animations</span></button>
+  </div>
+
+  {%- if latest %}
+  <div class="qs__notif-head"><span>Notifications</span><button type="button" class="chip" data-notif-clear>Clear all</button></div>
+  <article class="notif" data-notif="{{ latest.url | relative_url }}">
+    <header><img src="{{ '/assets/icons/' | append: latest.icon | append: '.svg' | relative_url }}" alt="" width="20" height="20"><span>{{ site.title }}</span><time>{{ latest.date | date: '%d %b' }}</time></header>
+    <p><strong>New article</strong> {{ latest.title }}</p>
+    <footer><a href="{{ latest.url | relative_url }}">Open</a><button type="button" data-notif-dismiss>Dismiss</button></footer>
+  </article>
+  <p class="qs__empty" hidden>No notifications</p>
+  {%- endif %}
+
+  <button class="qs__close" type="button" data-qs-close aria-label="Close quick settings"><svg class="ico"><use href="#i-up"/></svg></button>
+</section>

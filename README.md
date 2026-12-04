@@ -1,54 +1,60 @@
-# SirrOS
-[![Open Source Love](https://badges.frapsoft.com/os/v1/open-source.svg?v=102)](https://github.com/commander-z3r0?tab=repositories)
+# SirrOS website
 
-SirrOS is a privacy-focused Linux distribution based on Mobian, designed for users who value privacy, anonymity, and digital freedom on mobile devices. Sirr — meaning "secret" in Arabic — enhances Mobian's core with additional tools tailored for secure and anonymous online communication.
+The SirrOS site styled as a phone running **Phosh**: a lock screen you swipe up,
+an app drawer with search, a quick-settings panel and "open apps" cards.
+Every article is an app. It is a plain Jekyll 4 site with no external fonts,
+CDNs or trackers.
 
-## 🛠️ Included Tools
+SirrOS is a privacy-focused Linux distribution based on Mobian for the PinePhone Pro.
 
-| Tool           | Purpose                                    |
-|----------------|--------------------------------------------|
-| tor            | Anonymous web browsing and routing         |
-| torsocks       | Redirect applications through Tor          |
-| dnscrypt-proxy | Encrypt and secure DNS queries             |
-| proxychains    | Force any TCP connection through proxy (Tor, SOCKS, etc.) |
-| macchanger     | Spoof MAC address                           |
-| keepassxc      | Secure password management                  |
-| seahorse      | GUI for managing encryption keys and passwords |
-| cryptsetup    | Disk encryption management (LUKS)           |
-| thunderbird   | Email client with encryption support        |
-| gnupg         | Encryption, signing, and key management      |
-| mat2          | Remove metadata from files                    |
-| onionshare    | Anonymous file sharing via Tor                |
+## Run locally
 
-## About
+```bash
+bundle config set --local path vendor/bundle
+bundle install
+bundle exec jekyll serve
+# open http://127.0.0.1:4000
+```
 
-SirrOS merges Mobian’s base with potent privacy and anonymity tools, providing a mobile environment where users can safely browse, communicate, and manage sensitive data without compromising freedom. It aims at activists, privacy advocates, journalists, and all users who demand privacy on their devices.
+## Write an article
 
-## Installation
+Create `_posts/YYYY-MM-DD-slug.md`:
 
-1. Download the latest SirrOS image from the official repository.
-2. Flash it to your supported device (e.g., PinePhone) using tools like `dd` or Etcher.
-3. Boot the device and follow the two-boot methode.
-4. Enjoy a privacy-centered mobile experience.
+```yaml
+---
+title: My article
+subtitle: One-line summary
+app: Short name        # label under the icon (keep it short)
+icon: lock             # any file name from assets/icons/ (without .svg)
+header-img: img/in-post/YYYY-MM-DD/header.jpg   # optional
+tags: [Privacy, Linux]
+---
+```
 
-## Usage
+The newest article gets the dot badge in the drawer and the notification on the
+lock screen and in quick settings.
 
-- Use Tor and torsocks to anonymize network traffic.
-- Manage encrypted storage and keys safely with cryptsetup and seahorse.
-- Stay protected online with DNS encryption via dnscrypt-proxy.
-- Use KeepassXC to securely store and organize passwords.
-- Share files anonymously with onionshare.
-- Regularly remove file metadata with mat2 for sensitive documents.
-  
-## Contributing
+## Customize
 
-Contributions, bug reports, and feature requests are welcome. Please fork the repository, make your changes, and open a pull request.
+| What | Where |
+|------|-------|
+| Apps in the drawer and dock | `_data/apps.yml` (`favorite: true` puts it in the dock) |
+| Projects / tools lists | `_data/projects.yml`, `_data/tools.yml` |
+| Colours, fonts, effects | variables at the top of `assets/css/sirr.css` |
+| Icons | `assets/icons/*.svg` (64×64, Adwaita style) |
+| Wallpaper | `assets/img/wallpaper.svg` |
+| Default glitch/scanlines/lock screen | `ui:` in `_config.yml` |
+| Download link, project info | `sirr:` in `_config.yml` |
 
-## License
+Keyboard: `/` search apps · `Esc` close panels · `↑`/`Enter` unlock.
+Readers can switch dark/light, glitch, scanlines, animations, brightness, text
+size and the lock screen from the Settings app or the quick-settings panel (tap
+the status bar); the choice is saved in their browser.
 
-SirrOS is open-source software licensed under the GNU General Public License v3.0.
+Cantarell (the GNOME/Phosh font) is bundled in `assets/fonts` under the SIL Open
+Font License.
 
-***
+## Deploy
 
-**Privacy is a right. Take it back — in your pocket.**
-
+GitHub Pages builds the site with `.github/workflows/jekyll.yml` on every push
+to `master`.

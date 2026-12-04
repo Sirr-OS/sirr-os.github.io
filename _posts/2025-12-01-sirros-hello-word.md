@@ -1,5 +1,7 @@
 ---
 layout: post
+app: SirrOS
+icon: phone
 title: SirrOS on PinePhone Pro
 subtitle: A Different Way to Use Your Phone
 header-img: img/in-post/2025-12-01/header.jpg

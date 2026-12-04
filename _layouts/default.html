@@ -1,26 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
-  {% include head.html %}
-
-  <!-- hack iOS CSS :active style -->
-  <body ontouchstart="">
-    <!-- Renovamen: add menu button -->
-    {% include menu.html %}
-
-    <div class="main-container">
-      {% include navbar/nav.html %}
-
-      {{ content }}
-
-      {% include footer.html %}
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}" class="no-js">
+<head>
+{% include head.html %}
+</head>
+<body class="l-{{ page.layout | default: 'page' }}">
+{% include ui-icons.html %}
+<a class="skip" href="#main">Skip to content</a>
+<div class="desk">
+  {% include desk.html %}
+  <div class="phone">
+    <div class="phone__screen" id="screen">
+      <div class="wallpaper" aria-hidden="true"></div>
+      {% include statusbar.html %}
+      <div class="screen__body">
+        {{ content }}
+      </div>
+      {% include homebar.html %}
+      {%- unless page.layout == 'home' %}
+      {% include overview.html %}
+      {%- endunless %}
+      {% include quick-settings.html %}
+      {%- if page.layout == 'home' and site.ui.lock_screen != false %}
+      {% include lockscreen.html %}
+      {%- endif %}
+      <div class="crt" aria-hidden="true"></div>
     </div>
-
-    <!-- modify styles of navbar on mobile -->
-    {% include navbar/mobile-nav.html %}
-
-    <!-- support search -->
-    {% include search.html %}
-
-  <!-- Migrate from head to bottom, no longer block render and still work -->
-  </body>
+  </div>
+</div>
+</body>
 </html>

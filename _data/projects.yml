@@ -1,0 +1,20 @@
+- name: SirrOS
+  icon: phone
+  status: active
+  desc: Privacy-focused Linux distribution for the PinePhone Pro, built on Mobian with Phosh.
+  post: sirros-hello-word
+- name: SirrLuks
+  icon: lock
+  status: active
+  desc: Manages the LUKS full-disk encryption and the first-boot re-key of the volume key.
+  post: Luks-and-SirrLuks
+- name: SirrAT
+  icon: antenna
+  status: active
+  desc: Friendly front-end for AT commands to inspect and control the cellular modem.
+  post: SirrAT-and-modem
+- name: Duress PAM
+  icon: duress
+  status: active
+  desc: A second unlock password that silently triggers your emergency actions.
+  post: phosh-pam-duress-installation

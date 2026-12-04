@@ -1,0 +1,30 @@
+---
+layout: default
+---
+{%- assign win_icon = page.icon | default: 'doc' -%}
+<main class="app-win" id="main" data-app-window
+      data-title="{{ page.app | default: page.title | escape }}"
+      data-sub="{{ page.title | escape }}"
+      data-icon="{{ win_icon }}">
+  <header class="headerbar">
+    <div class="hb-start">
+    <a class="hb-btn" href="{{ page.back | default: '/' | relative_url }}" aria-label="Back" data-back>
+      <svg class="ico"><use href="#i-back"/></svg>
+    </a>
+    </div>
+    <h1 class="headerbar__title">{{ page.app | default: page.title }}</h1>
+    <div class="hb-end">
+    {%- if page.layout == 'post' or page.toc %}
+    <button class="hb-btn" type="button" data-toc-toggle aria-label="Table of contents" aria-expanded="false" hidden>
+      <svg class="ico"><use href="#i-toc"/></svg>
+    </button>
+    {%- endif %}
+    <a class="hb-close" href="{{ '/' | relative_url }}" aria-label="Close app" data-close-app>
+      <svg class="ico"><use href="#i-close"/></svg>
+    </a>
+    </div>
+  </header>
+  <div class="app-win__body" data-scroll>
+    {{ content }}
+  </div>
+</main>

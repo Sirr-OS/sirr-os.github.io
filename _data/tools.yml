@@ -1,0 +1,12 @@
+- { name: tor, purpose: Anonymous web browsing and routing }
+- { name: torsocks, purpose: Redirect applications through Tor }
+- { name: dnscrypt-proxy, purpose: Encrypt and secure DNS queries }
+- { name: proxychains, purpose: Force any TCP connection through a proxy }
+- { name: macchanger, purpose: Spoof the MAC address }
+- { name: keepassxc, purpose: Password management }
+- { name: seahorse, purpose: GUI for encryption keys and passwords }
+- { name: cryptsetup, purpose: Disk encryption management (LUKS) }
+- { name: thunderbird, purpose: Email client with encryption support }
+- { name: gnupg, purpose: Encryption, signing and key management }
+- { name: mat2, purpose: Remove metadata from files }
+- { name: onionshare, purpose: Anonymous file sharing over Tor }
