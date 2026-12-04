@@ -7,7 +7,7 @@
 @font-face { font-family: "Cantarell"; font-weight: 700; font-display: swap; src: url("../fonts/cantarell-latin-700-normal.woff2") format("woff2"); }
 
 :root {
-  --accent: #a347ba;          /* Phosh-like purple */
+  --accent: #f29b05;          /* Phosh-like purple */
   --accent-2: #2ef2c8;        /* neon cyan */
   --glitch-a: #ff2a6d;        /* glitch split colours */
   --glitch-b: #05d9e8;
@@ -47,7 +47,7 @@
   --sep: rgba(0, 0, 0, .08);
   --fg: #1e1e1e;
   --fg-dim: #6a6a6a;
-  --accent: #8a2fa3;
+  --accent: #f29b05;
   --accent-2: #0d8f78;
   --shadow: 0 10px 40px rgba(40, 20, 60, .25);
   color-scheme: light;

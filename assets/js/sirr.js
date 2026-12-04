@@ -457,14 +457,14 @@
       neofetch: function () {
         return load().then(function (ps) {
           print('<span class="accent">   ____  _\n  / __/ (_)__ ____\n _\\ \\  / / __/ __/\n/___/ /_/_/ /_/  //OS</span>', 'fetch');
-          print('<b>z3r0@sirros</b>\n-----------\n<b>OS</b>:       SirrOS (Mobian based)\n<b>Host</b>:     PinePhone Pro\n<b>Shell</b>:    Phosh\n<b>Articles</b>: ' + ps.length + '\n<b>Privacy</b>:  tor · dnscrypt · luks');
+          print('<b>sirros@pinephonepro</b>\n-----------\n<b>OS</b>:       Sirr OS 1.0 (Gin)\n<b>Base</b>:     Debian 13 (Mobian)\n<b>Codename</b>: gin\n<b>Host</b>:     PinePhone Pro\n<b>CPU</b>:      Rockchip RK3399S (6) @ 1.5GHz\n<b>Memory</b>:   4 GiB LPDDR4\n<b>Display</b>:  720x1440\n<b>Shell</b>:    Phosh\n<b>Home</b>:     https://sirr-os.github.io\n<b>Articles</b>: ' + ps.length);
         });
       }
     };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var line = input.value.trim(); input.value = '';
-      print('<span class="ok">z3r0@sirros</span>:<span class="accent">~</span>$ <span class="cmd">' + esc(line) + '</span>');
+      print('<span class="ok">sirros@pinephonepro</span>:<span class="accent">~</span>$ <span class="cmd">' + esc(line) + '</span>');
       if (!line) return;
       hist.push(line); hist = hist.slice(-50); hi = hist.length; store.set('sirr-term-hist', hist);
       var parts = line.split(/\s+/), c = cmds[parts[0].toLowerCase()];
