@@ -449,11 +449,11 @@
         if (apps[k]) { if (apps[k] === '#settings') { qsOpen(true); return; } print('launching <b>' + esc(k) + '</b> …'); setTimeout(function () { go(apps[k]); }, 200); }
         else print('open: unknown app "' + esc(k) + '"', 'err');
       },
-      whoami: function () { print('z3r0 <span class="muted">· guest on sirr-os.github.io</span>'); },
+      whoami: function () { print('sirros <span class="muted">· guest on sirr-os.github.io</span>'); },
       date: function () { print(new Date().toString()); },
       clear: function () { out.innerHTML = ''; },
       exit: function () { go(base + '/'); },
-      sudo: function () { print('z3r0 is not in the sudoers file. This incident will be reported.', 'err'); },
+      sudo: function () { print('sirros is not in the sudoers file. This incident will be reported.', 'err'); },
       neofetch: function () {
         return load().then(function (ps) {
           print('<span class="accent">   ____  _\n  / __/ (_)__ ____\n _\\ \\  / / __/ __/\n/___/ /_/_/ /_/  //OS</span>', 'fetch');
